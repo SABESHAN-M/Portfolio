@@ -1,0 +1,30 @@
+[
+  {
+    "name": "AWS Solutions Architecture Job Simulation",
+    "issuer": "Forage",
+    "date": "2026",
+    "icon": "fab fa-aws",
+    "url": "https://www.theforage.com/completion-certificates/pmnMSL4QiQ9JCgE3W/kkE9HyeNcw6rwCRGw_pmnMSL4QiQ9JCgE3W_697ddb54d3e77846a77bee42_1769937137096_completion_certificate.pdf"
+  },
+  {
+    "name": "Operating Systems Basics",
+    "issuer": "Cisco",
+    "date": "2026",
+    "icon": "fab fa-linux",
+    "url": "https://www.credly.com/badges/52400d50-c561-4f8f-9643-ace0431922d8/linked_in_profile"
+  },
+  {
+    "name": "Introduction to Python Programming",
+    "issuer": "Udemy",
+    "date": "2026",
+    "icon": "fab fa-python",
+    "url": "#"
+  },
+  {
+    "name": "DevOps Fundamentals",
+    "issuer": "LinkedIn Learning",
+    "date": "2024",
+    "icon": "fas fa-cloud",
+    "url": "#"
+  }
+]

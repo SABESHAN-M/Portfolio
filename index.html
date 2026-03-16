@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sabeshan — Software Developer specializing in AWS Cloud, Full Stack Development, and modern web applications.">
+    <meta name="keywords" content="Sabeshan, Developer, Portfolio, AWS, Cloud, Full Stack, Python, JavaScript">
+    <meta property="og:title" content="Sabeshan | Developer Portfolio">
+    <meta property="og:description"
+        content="Software developer focused on cloud infrastructure, AWS deployment and modern web applications.">
+    <meta property="og:type" content="website">
+
+    <title>SABESHAN | Developer Portfolio</title>
+    <!--fav icon-->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Devicon for skill icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-bracket">&lt;</span>SABESHAN M<span class="logo-bracket"> /&gt;</span>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#certificates" class="nav-link">Certificates</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-sun icon-sun"></i>
+            <i class="fas fa-moon icon-moon"></i>
+        </button>
+    </nav>
+
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero">
+        <div id="particles-js"></div>
+
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">SABESHAN M</h1>
+            <h2 class="hero-title">
+                <span id="typing"></span><span class="cursor">|</span>
+            </h2>
+            <p class="hero-desc">
+                Software developer focused on cloud infrastructure,
+                AWS deployment and modern web applications.
+            </p>
+
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Get In Touch
+                </a>
+                <a href="#projects" class="btn btn-outline">
+                    <i class="fas fa-code"></i> View Projects
+                </a>
+                <a href="resume/Sabeshan_Resume.pdf" download class="btn btn-resume">
+                    <i class="fas fa-download"></i> Download Resume
+                </a>
+            </div>
+
+            <div class="hero-socials">
+                <a href="https://github.com/SABESHAN-M" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/sabeshan-m" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&to=sabeshan0107@gmail.com" 
+                    target="_blank" rel="noopener noreferrer" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> About Me
+            </h2>
+
+            <div class="about-grid">
+                <div class="about-text reveal-left">
+                    <p>
+                        I am a passionate software developer focused on building scalable, reliable, and user-friendly
+                        applications.
+                        With experience in both frontend and backend development, I enjoy designing complete end-to-end
+                        solutions that solve real-world problems. My work centers around modern web technologies,
+                        cloud infrastructure, and clean, maintainable code.
+
+                    </p>
+                    <p>
+                        I have hands-on experience with AWS cloud services,
+                        JavaScript frameworks, and Python-based backend systems, allowing me to develop efficient and
+                        secure
+                        applications. I’m constantly learning and exploring new technologies to improve performance,
+                        scalability,
+                        and the overall user experience.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="10">0</span>+
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="6">0</span>+
+                            <span class="stat-label">Technologies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image reveal-right">
+                    <div class="image-frame">
+                        <div class="image-placeholder">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="section section-alt">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Skills & Technologies
+            </h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card reveal-up" style="--delay: 0.1s">
+                    <div class="skill-icon">
+                        <i class="devicon-html5-plain colored"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="95"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal-up" style="--delay: 0.2s">
+                    <div class="skill-icon">
+                        <i class="devicon-css3-plain colored"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal-up" style="--delay: 0.3s">
+                    <div class="skill-icon">
+                        <i class="devicon-javascript-plain colored"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal-up" style="--delay: 0.4s">
+                    <div class="skill-icon">
+                        <i class="devicon-python-plain colored"></i>
+                    </div>
+                    <h3>Python</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="88"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal-up" style="--delay: 0.5s">
+                    <div class="skill-icon">
+                        <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                    </div>
+                    <h3>AWS</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal-up" style="--delay: 0.5s">
+                    <div class="skill-icon">
+                        <i class="devicon-azuredevops-plain colored"></i>
+                    </div>
+                    <h3>Devops</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== EDUCATION SECTION ===== -->
+    <section id="education" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Education
+            </h2>
+            <p class="section-subtitle reveal-up">My academic journey</p>
+
+            <div class="education-timeline">
+
+                <div class="timeline-item reveal-left" style="--delay: 0.1s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-date"><i class="fas fa-calendar-alt"></i> 2023 — 2025</span>
+                            <span class="timeline-badge completed">Completed</span>
+                        </div>
+                        <h3>Master of Computer Applications</h3>
+                        <p class="timeline-institution"><i class="fas fa-college"></i> Kamaraj College</p>
+                        <p class="timeline-institution"><i class="fas fa-university"></i> Manonmaniam Sundaranar
+                            University</p>
+                        <p class="timeline-desc">Focused on software engineering, cloud computing, and full-stack web
+                            development. Active participant in hackathons and coding competitions.</p>
+                        <div class="timeline-tags">
+                            <span>Data Structures</span>
+                            <span>Cloud Computing</span>
+                            <span>Web Development</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-right" style="--delay: 0.3s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-date"><i class="fas fa-calendar-alt"></i> 2020 — 2023</span>
+                            <span class="timeline-badge completed">Completed</span>
+                        </div>
+                        <h3>Bachelor of Science in Computer Science</h3>
+                        <p class="timeline-institution"><i class="fas fa-college"></i> Aditanar College of Arts and
+                            Science</p>
+                        <p class="timeline-institution"><i class="fas fa-university"></i> Manonmaniam Sundaranar
+                            University</p>
+                        <p class="timeline-desc">Specialised in Computer Science and Mathematics. Built a strong
+                            foundation in programming and analytical thinking.</p>
+                        <div class="timeline-tags">
+                            <span>Computer Science</span>
+                            <span>Mathematics</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CERTIFICATES SECTION ===== -->
+    <section id="certificates" class="section section-alt">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Certificates
+            </h2>
+            <p class="section-subtitle reveal-up">Professional certifications & achievements</p>
+
+            <div class="certificates-grid" id="certContainer">
+                <!-- Loading skeletons -->
+                <div class="cert-skeleton"></div>
+                <div class="cert-skeleton"></div>
+                <div class="cert-skeleton"></div>
+                <div class="cert-skeleton"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Projects
+            </h2>
+            <p class="section-subtitle reveal-up">Auto-loaded from GitHub</p>
+
+            <div class="projects-grid" id="repoContainer">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section section-alt">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">
+                <span class="title-accent">//</span> Get In Touch
+            </h2>
+            <p class="section-subtitle reveal-up">Feel free to reach out </p>
+
+            <div class="contact-grid">
+
+                <form class="contact-form reveal-left" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder=" " required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder=" " required>
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+
+                <div class="contact-info reveal-right">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>sabeshan0107@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 9585484153</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fab fa-github"></i></div>
+                        <div>
+                            <h4>GitHub</h4>
+                            <p><a href="https://github.com/SABESHAN-M" target="_blank"
+                                    rel="noopener">github.com/SABESHAN-M</a></p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <p><a href="https://linkedin.com/in/SABESHAN-M" target="_blank"
+                                    rel="noopener">linkedin.com/in/SABESHAN-M</a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="#home" class="footer-logo">
+                <span class="logo-bracket">&lt;</span>SABESHAN M<span class="logo-bracket"> /&gt;</span>
+            </a>
+            <div class="footer-socials">
+                <a href="https://github.com/SABESHAN-M" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/sabeshan-m" target="_blank" rel="noopener"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:sabeshan0107@email.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Sabeshan. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
