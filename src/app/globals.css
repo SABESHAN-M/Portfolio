@@ -184,6 +184,88 @@
 
 
 /* ═══════════════════════════════════════════
+   CYBERPUNK THEME — Hot Pink & Neon Yellow Accent
+   ═══════════════════════════════════════════ */
+
+[data-theme="cyberpunk"] {
+    --bg-primary: #0f051d;
+    --bg-secondary: #140927;
+    --bg-card: rgba(26, 12, 51, 0.65);
+    --bg-glass: rgba(15, 5, 29, 0.85);
+
+    --text-primary: #f2f5fa;
+    --text-secondary: #d38cff;
+    --text-muted: #755b9e;
+
+    --accent: #ff007f;
+    --accent-light: #ff66b2;
+    --accent-glow: rgba(255, 0, 127, 0.2);
+    --accent-gradient: linear-gradient(135deg, #ff007f 0%, #ff00ff 40%, #ffff00 100%);
+
+    --neon-cyan: #ff007f;
+    --neon-purple: #ff00ff;
+    --neon-magenta: #ffff00;
+    --neon-pink: #ff007f;
+
+    --border-color: rgba(255, 0, 127, 0.15);
+    --glass-border: rgba(255, 0, 127, 0.1);
+}
+
+[data-theme="cyberpunk"] body::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(255, 0, 127, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 75% 20%, rgba(255, 0, 255, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 55% at 50% 50%, rgba(255, 255, 0, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 45% at 85% 75%, rgba(255, 0, 127, 0.08) 0%, transparent 55%);
+}
+
+[data-theme="cyberpunk"] body::after {
+    background: radial-gradient(circle, rgba(255, 0, 127, 0.06) 0%, transparent 70%);
+}
+
+
+/* ═══════════════════════════════════════════
+   EMERALD TECH THEME — Mint Green Accent
+   ═══════════════════════════════════════════ */
+
+[data-theme="emerald"] {
+    --bg-primary: #050e0c;
+    --bg-secondary: #0a1613;
+    --bg-card: rgba(10, 30, 25, 0.65);
+    --bg-glass: rgba(5, 14, 12, 0.85);
+
+    --text-primary: #e0f5f0;
+    --text-secondary: #a6d9cd;
+    --text-muted: #5c8f84;
+
+    --accent: #00f5a0;
+    --accent-light: #33ffbd;
+    --accent-glow: rgba(0, 245, 160, 0.18);
+    --accent-gradient: linear-gradient(135deg, #00f5a0 0%, #00d2ff 100%);
+
+    --neon-cyan: #00f5a0;
+    --neon-purple: #00d2ff;
+    --neon-magenta: #059669;
+    --neon-pink: #10b981;
+
+    --border-color: rgba(0, 245, 160, 0.12);
+    --glass-border: rgba(0, 245, 160, 0.08);
+}
+
+[data-theme="emerald"] body::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(0, 245, 160, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 75% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 55% at 50% 50%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 45% at 85% 75%, rgba(5, 150, 105, 0.05) 0%, transparent 55%);
+}
+
+[data-theme="emerald"] body::after {
+    background: radial-gradient(circle, rgba(0, 245, 160, 0.06) 0%, transparent 70%);
+}
+
+
+/* ═══════════════════════════════════════════
    THEME TOGGLE BUTTON
    ═══════════════════════════════════════════ */
 
@@ -787,7 +869,7 @@ a:hover {
     color: var(--accent);
     border: 2px solid rgba(0, 229, 255, 0.1);
     animation: float 6s ease-in-out infinite;
-    background-image: url("image/profile.png");
+    background-image: url("/image/profile.png");
     background-size: cover;
     background-position: center;
 }
@@ -1776,21 +1858,26 @@ a:hover {
     }
 
     .education-timeline {
-        padding-left: 30px;
+        padding-left: 24px;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .education-timeline::before {
-        left: 8px;
+        left: 5px;
     }
 
     .timeline-dot {
-        left: -27px;
-        width: 13px;
-        height: 13px;
+        left: -23px;
+        width: 12px;
+        height: 12px;
+        top: 22px;
     }
 
     .timeline-card {
-        padding: 22px;
+        padding: 20px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
 
     .certificates-grid {
@@ -1815,6 +1902,7 @@ a:hover {
 @media (max-width: 480px) {
     :root {
         --section-padding: 70px 0;
+        --container-padding: 0 16px;
     }
 
     .section-title {
@@ -1840,6 +1928,69 @@ a:hover {
 
     .skill-icon {
         font-size: 2.2rem;
+    }
+
+    .education-timeline {
+        padding-left: 20px;
+        margin-top: 30px;
+    }
+
+    .education-timeline::before {
+        left: 3px;
+    }
+
+    .timeline-dot {
+        left: -20px;
+        width: 10px;
+        height: 10px;
+        top: 18px;
+    }
+
+    .timeline-card {
+        padding: 16px 14px;
+        border-radius: var(--radius-sm);
+    }
+
+    .timeline-card h3 {
+        font-size: 1.02rem;
+        line-height: 1.45;
+    }
+
+    .timeline-institution {
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+        word-break: break-word;
+    }
+
+    .timeline-desc {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .timeline-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .timeline-date {
+        font-size: 0.78rem;
+    }
+
+    .timeline-badge {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+    }
+
+    .timeline-tags {
+        gap: 6px;
+    }
+
+    .timeline-tags span {
+        font-size: 0.7rem;
+        padding: 3px 8px;
     }
 
     .cert-card {
