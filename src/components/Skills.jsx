@@ -8,7 +8,15 @@ const categories = [
   { id: "frontend", label: "Frontend" },
   { id: "backend", label: "Backend" },
   { id: "cloud", label: "Cloud & DevOps" },
+  { id: "ai", label: "AI & GenAI" },
 ];
+
+const CATEGORY_LABELS = {
+  frontend: "Frontend",
+  backend: "Backend",
+  cloud: "Cloud & DevOps",
+  ai: "AI & GenAI",
+};
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -78,7 +86,9 @@ export default function Skills() {
 
               <div>
                 <h3 className="skill-name">{skill.name}</h3>
-                <span className="skill-category-tag">{skill.category}</span>
+                <span className="skill-category-tag">
+                  {CATEGORY_LABELS[skill.category] || skill.category}
+                </span>
               </div>
 
               <div
