@@ -1,105 +1,104 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import AOS from "aos";
 
 export default function Certificates() {
   const [certs, setCerts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     fetch("/certificates.json")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch");
         return res.json();
       })
       .then((data) => {
-        setCerts(data);
-        setLoading(false);
+        if (active) {
+          setCerts(Array.isArray(data) ? data : []);
+          setLoading(false);
+        }
       })
       .catch((err) => {
         console.error("Error fetching certificates:", err);
-        setLoading(false);
+        if (active) setLoading(false);
       });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
     if (!loading) {
-      const section = document.getElementById("certificates");
-      if (!section) return;
-      const elements = section.querySelectorAll(".reveal-up, .reveal-left, .reveal-right");
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const delay = entry.target.style.getPropertyValue("--delay");
-              const ms = delay ? parseFloat(delay) * 1000 : 0;
-              setTimeout(() => entry.target.classList.add("revealed"), ms);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-
-      elements.forEach((el) => observer.observe(el));
-      return () => {
-        elements.forEach((el) => observer.unobserve(el));
-      };
+      AOS.refresh();
     }
-  }, [loading]);
+  }, [loading, certs.length]);
 
   return (
     <section id="certificates" className="section section-alt">
       <div className="section-container">
-        <h2 className="section-title reveal-up">
-          <span className="title-accent">//</span> Certificates
-        </h2>
-        <p className="section-subtitle reveal-up">Professional certifications & achievements</p>
+        <div className="section-header" data-aos="fade-left" data-aos-offset="60">
+          <span className="section-eyebrow">04 / Credentials</span>
+          <h2 className="section-title">Certificates</h2>
+          <p className="section-subtitle">
+            Verified technical certifications across cloud architecture, systems, and software development.
+          </p>
+        </div>
 
         <div className="certificates-grid" id="certContainer">
           {loading ? (
             <>
-              <div className="cert-skeleton"></div>
-              <div className="cert-skeleton"></div>
-              <div className="cert-skeleton"></div>
-              <div className="cert-skeleton"></div>
+              <div className="cert-skeleton" />
+              <div className="cert-skeleton" />
+              <div className="cert-skeleton" />
+              <div className="cert-skeleton" />
             </>
           ) : certs.length === 0 ? (
-            <p style={{ textAlign: "center", color: "var(--text-muted)", gridColumn: "1/-1" }}>
+            <p style={{ color: "var(--text-muted)", gridColumn: "1 / -1" }}>
               No certificates found.
             </p>
           ) : (
             certs.map((cert, i) => (
-              <div
+              <article
                 key={cert.name}
-                className="cert-card reveal-up"
-                style={{ "--delay": `${i * 0.1}s` }}
+                className="surface-card cert-card"
+                data-aos={i % 2 === 0 ? "fade-right" : "fade-left"}
+                data-aos-offset="60"
+                data-aos-delay={i * 50}
               >
-                <div className="cert-icon">
-                  <i className={cert.icon}></i>
+                <div className="cert-icon" aria-hidden="true">
+                  <i className={cert.icon} />
                 </div>
+
                 <div className="cert-body">
                   <h3>{cert.name}</h3>
-                  <p className="cert-issuer">
-                    <i className="fas fa-building"></i> {cert.issuer}
-                  </p>
-                  <p className="cert-date">
-                    <i className="fas fa-calendar-check"></i> {cert.date}
-                  </p>
+                  <div className="cert-meta-row">
+                    <span>
+                      <i className="fas fa-building" aria-hidden="true" /> {cert.issuer}
+                    </span>
+                    <span>
+                      <i className="fas fa-calendar-check" aria-hidden="true" /> {cert.date}
+                    </span>
+                  </div>
                 </div>
-                {cert.url && cert.url !== "#" && (
+
+                {cert.url && cert.url !== "#" ? (
                   <a
                     href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cert-link"
+                    aria-label={`View certificate: ${cert.name}`}
                     title="View Certificate"
                   >
-                    <i className="fas fa-external-link-alt"></i>
+                    <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
                   </a>
+                ) : (
+                  <span className="cert-verified">Completed</span>
                 )}
-              </div>
+              </article>
             ))
           )}
         </div>

@@ -1,88 +1,136 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import { useCountUp } from "@/hooks/useMotion";
+import { SKILLS_DATA } from "@/data/skills";
+
+const GITHUB_USERNAME = "SABESHAN-M";
 
 export default function About() {
-  const [projectsCount, setProjectsCount] = useState(0);
-  const [techCount, setTechCount] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [realProjects, setRealProjects] = useState(8);
+  const [realCerts, setRealCerts] = useState(4);
   const sectionRef = useRef(null);
-  const animatedRef = useRef(false);
+
+  const projectsCount = useCountUp(realProjects, inView, 950);
+  const techCount = useCountUp(SKILLS_DATA.length, inView, 850);
+  const certCount = useCountUp(realCerts, inView, 750);
 
   useEffect(() => {
-    const animateCounter = (setter, target, duration = 1500) => {
-      let start = 0;
-      const step = target / (duration / 30);
-      const timer = setInterval(() => {
-        start += step;
-        if (start >= target) {
-          setter(target);
-          clearInterval(timer);
-        } else {
-          setter(Math.floor(start));
-        }
-      }, 30);
+    let active = true;
+
+    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data)) return;
+        const count = data.filter(
+          (repo) =>
+            !repo.fork &&
+            repo.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase()
+        ).length;
+        if (count > 0) setRealProjects(count);
+      })
+      .catch(() => {});
+
+    fetch("/certificates.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data)) return;
+        setRealCerts(data.length);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !animatedRef.current) {
-            animatedRef.current = true;
-            animateCounter(setProjectsCount, 10);
-            animateCounter(setTechCount, 6);
-          }
-        });
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
       },
-      { threshold: 0.5 }
+      { threshold: 0.1 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section id="about" className="section" ref={sectionRef}>
       <div className="section-container">
-        <h2 className="section-title reveal-up">
-          <span className="title-accent">//</span> About Me
-        </h2>
+        <div className="section-header" data-aos="fade-right" data-aos-offset="60">
+          <span className="section-eyebrow">01 / Profile</span>
+          <h2 className="section-title">About Me</h2>
+          <p className="section-subtitle">
+            Engineering reliable full-stack applications backed by clean cloud architecture.
+          </p>
+        </div>
 
-        <div className="about-grid">
-          <div className="about-text reveal-left">
-            <p>
-              I am a passionate software developer focused on building scalable, reliable, and user-friendly
-              applications. With experience in both frontend and backend development, I enjoy designing complete
-              end-to-end solutions that solve real-world problems. My work centers around modern web technologies,
-              cloud infrastructure, and clean, maintainable code.
-            </p>
-            <p>
-              I have hands-on experience with AWS cloud services, JavaScript frameworks, and Python-based backend
-              systems, allowing me to develop efficient and secure applications. I’m constantly learning and
-              exploring new technologies to improve performance, scalability, and the overall user experience.
-            </p>
+        <div className="about-bento">
+          <div
+            className="surface-card about-story-card"
+            data-aos="fade-right"
+            data-aos-offset="60"
+          >
+            <div>
+              <p>
+                I am a software developer specializing in scalable backend architectures, cloud
+                infrastructure, and full-stack web delivery. With hands-on experience across
+                frontend interfaces and server-side APIs, I design end-to-end systems built for
+                clarity, maintainability, and production reliability.
+              </p>
+              <p>
+                My core toolkit spans AWS cloud services, modern JavaScript frameworks, and
+                Python-driven backend services—enabling secure deployments, clean data modeling,
+                and responsive user experiences.
+              </p>
+            </div>
 
             <div className="about-stats">
-              <div className="stat-item">
-                <span className="stat-number">{projectsCount}+</span>
+              <a href="#projects" className="stat-item">
+                <span className="stat-number">{`${projectsCount}+`}</span>
                 <span className="stat-label">Projects</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">{techCount}+</span>
-                <span className="stat-label">Technologies</span>
-              </div>
+              </a>
+              <a href="#skills" className="stat-item">
+                <span className="stat-number">{`${techCount}+`}</span>
+                <span className="stat-label">Core Stack</span>
+              </a>
+              <a href="#certificates" className="stat-item">
+                <span className="stat-number">{`${certCount}+`}</span>
+                <span className="stat-label">Credentials</span>
+              </a>
             </div>
           </div>
 
-          <div className="about-image reveal-right">
-            <div className="image-frame">
-              <div className="image-placeholder"></div>
+          <div
+            data-aos="fade-left"
+            data-aos-offset="60"
+            data-aos-delay="50"
+          >
+            <div className="surface-card about-portrait-card">
+              <div className="portrait-frame">
+                <Image
+                  src="/image/profile.png"
+                  alt="Portrait of Sabeshan M"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 380px"
+                  className="portrait-img"
+                  priority
+                />
+              </div>
+              <div className="portrait-caption">
+                <span>Sabeshan M</span>
+                <span className="portrait-badge">Cloud &amp; Full-Stack</span>
+              </div>
             </div>
           </div>
         </div>

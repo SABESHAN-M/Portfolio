@@ -6,15 +6,26 @@ export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 500);
+    let rafId = 0;
+    const checkScroll = () => {
+      rafId = 0;
+      const next = window.scrollY > 450;
+      setShowBackToTop((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(checkScroll);
+    };
+    checkScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
@@ -22,30 +33,51 @@ export default function Footer() {
       <footer className="footer">
         <div className="footer-content">
           <a href="#home" className="footer-logo">
-            <span className="logo-bracket">&lt;</span>SABESHAN M<span className="logo-bracket"> /&gt;</span>
+            <span className="logo-mark" aria-hidden="true">SM</span>
+            <span>Sabeshan M</span>
           </a>
+
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
           <div className="footer-socials">
-            <a href="https://github.com/SABESHAN-M" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-github"></i>
+            <a
+              href="https://github.com/SABESHAN-M"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <i className="fab fa-github" aria-hidden="true" />
             </a>
-            <a href="https://linkedin.com/in/sabeshan-m" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-linkedin-in"></i>
+            <a
+              href="https://linkedin.com/in/sabeshan-m"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <i className="fab fa-linkedin-in" aria-hidden="true" />
             </a>
-            <a href="mailto:sabeshan0107@gmail.com">
-              <i className="fas fa-envelope"></i>
+            <a href="mailto:sabeshan0107@gmail.com" aria-label="Email">
+              <i className="fas fa-envelope" aria-hidden="true" />
             </a>
           </div>
-          <p className="footer-copy">&copy; 2026 Sabeshan. All rights reserved.</p>
+
+          <p className="footer-copy">&copy; 2026 Sabeshan M · Software &amp; Cloud Engineer.</p>
         </div>
       </footer>
 
       <button
+        type="button"
         className={`back-to-top ${showBackToTop ? "visible" : ""}`}
         id="backToTop"
         aria-label="Back to top"
         onClick={scrollToTop}
       >
-        <i className="fas fa-chevron-up"></i>
+        <i className="fas fa-chevron-up" aria-hidden="true" />
       </button>
     </>
   );

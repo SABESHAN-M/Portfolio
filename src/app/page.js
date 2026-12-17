@@ -1,6 +1,6 @@
-"use client";
-
-import React, { useEffect } from "react";
+import React from "react";
+import AOSProvider from "@/components/AOSProvider";
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,37 +12,15 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  useEffect(() => {
-    // Scroll Reveal Observer
-    const revealElements = document.querySelectorAll(
-      ".reveal-up, .reveal-left, .reveal-right"
-    );
-
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const delay = entry.target.style.getPropertyValue("--delay");
-            const ms = delay ? parseFloat(delay) * 1000 : 0;
-            setTimeout(() => entry.target.classList.add("revealed"), ms);
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
-
-    return () => {
-      revealElements.forEach((el) => revealObserver.unobserve(el));
-    };
-  }, []);
-
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <AOSProvider />
+      <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main-content" className="main-content">
         <Hero />
         <About />
         <Skills />

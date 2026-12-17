@@ -1,69 +1,81 @@
+"use client";
+
 import React from "react";
+
+const EDUCATION_ITEMS = [
+  {
+    period: "2023 — 2025",
+    status: "Completed",
+    degree: "Master of Computer Applications",
+    college: "Kamaraj College",
+    university: "Manonmaniam Sundaranar University",
+    description:
+      "Focused on software engineering, cloud computing, and full-stack web development. Active participant in hackathons and coding competitions.",
+    tags: ["Data Structures", "Cloud Computing", "Web Development"],
+    delay: "0.05s",
+  },
+  {
+    period: "2020 — 2023",
+    status: "Completed",
+    degree: "Bachelor of Science in Computer Science",
+    college: "Aditanar College of Arts and Science",
+    university: "Manonmaniam Sundaranar University",
+    description:
+      "Specialised in Computer Science and Mathematics. Built a strong foundation in programming and analytical thinking.",
+    tags: ["Computer Science", "Mathematics"],
+    delay: "0.15s",
+  },
+];
 
 export default function Education() {
   return (
     <section id="education" className="section">
       <div className="section-container">
-        <h2 className="section-title reveal-up">
-          <span className="title-accent">//</span> Education
-        </h2>
-        <p className="section-subtitle reveal-up">My academic journey</p>
+        <div className="section-header" data-aos="fade-right" data-aos-offset="60">
+          <span className="section-eyebrow">03 / Academics</span>
+          <h2 className="section-title">Education</h2>
+          <p className="section-subtitle">
+            Academic foundation in computer science, systems, and software engineering.
+          </p>
+        </div>
 
         <div className="education-timeline">
-          <div className="timeline-item reveal-left" style={{ "--delay": "0.1s" }}>
-            <div className="timeline-dot"></div>
-            <div className="timeline-card">
-              <div className="timeline-header">
-                <span className="timeline-date">
-                  <i className="fas fa-calendar-alt"></i> 2023 — 2025
-                </span>
-                <span className="timeline-badge completed">Completed</span>
-              </div>
-              <h3>Master of Computer Applications</h3>
-              <p className="timeline-institution">
-                <i className="fas fa-college"></i> Kamaraj College
-              </p>
-              <p className="timeline-institution">
-                <i className="fas fa-university"></i> Manonmaniam Sundaranar University
-              </p>
-              <p className="timeline-desc">
-                Focused on software engineering, cloud computing, and full-stack web development. Active participant in
-                hackathons and coding competitions.
-              </p>
-              <div className="timeline-tags">
-                <span>Data Structures</span>
-                <span>Cloud Computing</span>
-                <span>Web Development</span>
-              </div>
-            </div>
-          </div>
+          {EDUCATION_ITEMS.map((item, idx) => (
+            <div
+              key={item.degree}
+              data-aos={idx % 2 === 0 ? "fade-right" : "fade-left"}
+              data-aos-offset="60"
+              data-aos-delay={idx * 50}
+            >
+              <article className="surface-card timeline-card">
+                <div className="timeline-header">
+                  <span className="timeline-date">
+                    <i className="fas fa-calendar-alt" aria-hidden="true" /> {item.period}
+                  </span>
+                  <span className="timeline-badge">{item.status}</span>
+                </div>
 
-          <div className="timeline-item reveal-right" style={{ "--delay": "0.3s" }}>
-            <div className="timeline-dot"></div>
-            <div className="timeline-card">
-              <div className="timeline-header">
-                <span className="timeline-date">
-                  <i className="fas fa-calendar-alt"></i> 2020 — 2023
-                </span>
-                <span className="timeline-badge completed">Completed</span>
-              </div>
-              <h3>Bachelor of Science in Computer Science</h3>
-              <p className="timeline-institution">
-                <i className="fas fa-college"></i> Aditanar College of Arts and Science
-              </p>
-              <p className="timeline-institution">
-                <i className="fas fa-university"></i> Manonmaniam Sundaranar University
-              </p>
-              <p className="timeline-desc">
-                Specialised in Computer Science and Mathematics. Built a strong foundation in programming and analytical
-                thinking.
-              </p>
-              <div className="timeline-tags">
-                <span>Computer Science</span>
-                <span>Mathematics</span>
-              </div>
+                <h3>{item.degree}</h3>
+
+                <div className="timeline-meta-list">
+                  <p className="timeline-institution">
+                    <i className="fas fa-school" aria-hidden="true" /> {item.college}
+                  </p>
+                  <p className="timeline-institution">
+                    <i className="fas fa-university" aria-hidden="true" /> {item.university}
+                  </p>
+                </div>
+
+                <p className="timeline-desc">{item.description}</p>
+
+                <div className="timeline-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </article>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
